@@ -12,6 +12,7 @@ Este repositorio contiene el material completo para desarrollar la ruta de traba
 * **[Taller 2 (Modelos Supervisados - HTML)](https://julianajuya1.github.io/taller-nosql-ecommerce/Taller_nosql.html)**
 * **[Taller 2 (App Interactiva en Streamlit)](https://taller-nosql-ecommercegit-n8gu8nanownzqglzhfhxjt.streamlit.app/)**
 * **[Taller 3 (Modelos No Supervisados - HTML)](https://julianajuya1.github.io/taller-nosql-ecommerce/Taller_ML_no_supervisado.html)**
+* **[Taller 3 (App DSS No Supervisado en Streamlit)](https://taller-nosql-ecommerce-jlqko3asrftalhdkkfqgvu.streamlit.app/)**
 * **[Portada GitHub Pages (index.html)](https://julianajuya1.github.io/taller-nosql-ecommerce/)**
 
 ### 👥 Fase 2: Proyecto Grupal (Actividad 4)

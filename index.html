@@ -216,14 +216,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 1.4rem;
-    }
-
-    @media (max-width: 720px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
     }
 
     .card {
@@ -309,14 +303,47 @@
     .file-chip {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       background: #f1f5f9;
       border: 1px solid var(--border-subtle);
-      padding: 0.25rem 0.6rem;
+      padding: 0.25rem 0.55rem;
       border-radius: 7px;
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.55rem;
       word-break: break-all;
+      max-width: 100%;
+    }
+
+    .action-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .action-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .btn--outline {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn--outline:hover {
+      background: var(--accent);
+      color: #ffffff;
+      filter: none;
+    }
+
+    @media (max-width: 440px) {
+      .action-split {
+        grid-template-columns: 1fr;
+      }
     }
 
     .btn {
@@ -437,14 +464,16 @@
           </div>
           <h2>Consultas NoSQL</h2>
           <p>40 consultas progresivas (niveles bajo, medio, alto y muy alto) sobre las colecciones clientes, órdenes y productos.</p>
-          <span class="file-chip">taller_consultas.mongodb.js</span>
         </div>
-        <a class="btn" href="https://github.com/julianajuya1/taller-nosql-ecommerce/blob/main/taller_consultas.mongodb.js" target="_blank" rel="noopener">
-          Ver script en GitHub
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
-          </svg>
-        </a>
+        <div class="action-slot">
+          <span class="file-chip">taller_consultas.mongodb.js</span>
+          <a class="btn" href="https://github.com/julianajuya1/taller-nosql-ecommerce/blob/main/taller_consultas.mongodb.js" target="_blank" rel="noopener">
+            Ver script en GitHub
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
       </article>
 
       <!-- Taller 2 -->
@@ -461,14 +490,27 @@
           </div>
           <h2>Modelos Supervisados</h2>
           <p>Extracción de datos desde MongoDB con PyMongo y entrenamiento de modelos de clasificación para predecir el estado de órdenes.</p>
-          <span class="file-chip">Taller_nosql.html</span>
         </div>
-        <a class="btn" href="./Taller_nosql.html">
-          Abrir informe HTML
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
-          </svg>
-        </a>
+        <div class="action-split">
+          <div class="action-slot">
+            <span class="file-chip">Taller_nosql.html</span>
+            <a class="btn" href="./Taller_nosql.html">
+              Informe HTML
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="action-slot">
+            <span class="file-chip">app.py</span>
+            <a class="btn btn--outline" href="https://taller-nosql-ecommercegit-n8gu8nanownzqglzhfhxjt.streamlit.app/" target="_blank" rel="noopener">
+              Abrir App
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
       </article>
 
       <!-- Taller 3 -->
@@ -489,40 +531,27 @@
           </div>
           <h2>Modelos No Supervisados</h2>
           <p>Segmentación de clientes, análisis de clustering y reducción de dimensionalidad sobre los registros de comercio electrónico.</p>
-          <span class="file-chip">Taller_ML_no_supervisado.html</span>
         </div>
-        <a class="btn" href="./Taller_ML_no_supervisado.html">
-          Abrir informe HTML
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
-          </svg>
-        </a>
-      </article>
-
-      <!-- App Streamlit -->
-      <article class="card card--t4">
-        <div>
-          <div class="card-head">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
-                <path d="M8 20h8"></path>
-                <path d="M12 16v4"></path>
-                <path d="m9 10 2 2 4-4"></path>
+        <div class="action-split">
+          <div class="action-slot">
+            <span class="file-chip">Taller_ML_no_supervisado.html</span>
+            <a class="btn" href="./Taller_ML_no_supervisado.html">
+              Informe HTML
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
               </svg>
-            </div>
-            <span class="tag">Taller 2 • App Web</span>
+            </a>
           </div>
-          <h2>Predictor de Órdenes (Streamlit)</h2>
-          <p>Aplicación web interactiva desplegada en Streamlit Cloud para simular órdenes y predecir su estado final en tiempo real.</p>
-          <span class="file-chip">app.py</span>
+          <div class="action-slot">
+            <span class="file-chip">dss_no_supervisado.py</span>
+            <a class="btn btn--outline" href="https://taller-nosql-ecommerce-jlqko3asrftalhdkkfqgvu.streamlit.app/" target="_blank" rel="noopener">
+              Abrir App
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
         </div>
-        <a class="btn" href="https://taller-nosql-ecommercegit-n8gu8nanownzqglzhfhxjt.streamlit.app/" target="_blank" rel="noopener">
-          Abrir aplicación en vivo
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
-          </svg>
-        </a>
       </article>
     </main>
 
