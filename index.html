@@ -3,108 +3,498 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Talleres NoSQL y Machine Learning | Ecommerce</title>
+  <title>Portafolio NoSQL y Machine Learning | Juliana Juya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #4f46e5;
-      --primary-dark: #312e81;
-      --border: #e2e8f0;
+      --bg-canvas: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+
+      /* Paleta 60-30-10 */
+      --brand-dark: #0f172a;
+      --brand-indigo: #3730a3;
+      --brand-accent: #4f46e5;
+
+      /* Acentos semánticos por taller */
+      --t1-color: #059669;
+      --t1-soft: rgba(16, 185, 129, 0.12);
+      --t2-color: #4f46e5;
+      --t2-soft: rgba(79, 70, 229, 0.11);
+      --t3-color: #0284c7;
+      --t3-soft: rgba(14, 165, 233, 0.12);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 18px 34px -10px rgba(15, 23, 42, 0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(at 10% 0%, rgba(79, 70, 229, 0.07) 0px, transparent 48%),
+        radial-gradient(at 92% 12%, rgba(16, 185, 129, 0.06) 0px, transparent 45%);
+      color: var(--text-primary);
       line-height: 1.6;
-      padding: 2rem 1rem;
+      min-height: 100vh;
+      padding: 2.5rem 1.25rem 3rem;
     }
-    .container { max-width: 900px; margin: 0 auto; }
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 2rem;
-      border-radius: 16px;
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #3730a3 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.5rem 2.2rem;
       margin-bottom: 2rem;
-      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.25);
+      box-shadow: 0 20px 40px -15px rgba(30, 27, 75, 0.45);
     }
-    header h1 { font-size: 1.75rem; margin-bottom: 0.4rem; }
-    header p { color: #e0e7ff; font-size: 0.98rem; }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e0e7ff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .repo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #c7d2fe;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .repo-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      max-width: 68ch;
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-desc code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    /* Tarjeta de identidad del estudiante */
+    .author-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .author-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .author-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .author-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .author-value.mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: #a5b4fc;
+    }
+
+    /* ================= SECCIÓN ENTREGABLES ================= */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
     }
+
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      overflow: hidden;
     }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cbd5e1;
+    }
+
+    .card--t1 { --accent: var(--t1-color); --accent-soft: var(--t1-soft); }
+    .card--t2 { --accent: var(--t2-color); --accent-soft: var(--t2-soft); }
+    .card--t3 { --accent: var(--t3-color); --accent-soft: var(--t3-soft); }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .tag {
-      display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
     }
-    .card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
-    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.25rem; }
-    .btn {
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .file-chip {
       display: inline-block;
-      text-align: center;
-      background: var(--primary);
-      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      border: 1px solid var(--border-subtle);
+      padding: 0.25rem 0.6rem;
+      border-radius: 7px;
+      margin-bottom: 1.25rem;
+      word-break: break-all;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.65rem 1rem;
+      font-size: 0.92rem;
+      padding: 0.75rem 1.1rem;
       border-radius: 10px;
+      transition: filter 0.18s ease, transform 0.18s ease;
     }
-    .btn:hover { background: var(--primary-dark); }
+
+    .btn:hover {
+      filter: brightness(0.9);
+    }
+
+    .btn svg {
+      transition: transform 0.18s ease;
+    }
+
+    .btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--brand-accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 1.25rem 0.9rem 2rem; }
+      .hero { padding: 1.6rem 1.35rem; }
+      .author-bar { gap: 1rem 1.5rem; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>🛒 Talleres Prácticos: Bases de Datos NoSQL y Machine Learning</h1>
-      <p>Especialización en Ciencia de Datos • Base de datos <strong>ecommerce_taller</strong> (MongoDB Atlas)</p>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-top">
+          <span class="badge">Especialización en Ciencia de Datos</span>
+          <a class="repo-pill" href="https://github.com/julianajuya1/taller-nosql-ecommerce" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+            julianajuya1/taller-nosql-ecommerce
+          </a>
+        </div>
+
+        <h1>Talleres Prácticos: Bases de Datos NoSQL y Machine Learning</h1>
+        <p class="hero-desc">
+          Portafolio de entregables individuales desarrollados sobre la base de datos
+          <code>ecommerce_taller</code> en MongoDB Atlas, integrando consultas NoSQL, modelos predictivos
+          supervisados y segmentación no supervisada.
+        </p>
+
+        <div class="author-bar">
+          <div class="author-item">
+            <span class="author-label">Estudiante</span>
+            <span class="author-value">Juliana Juya</span>
+          </div>
+          <div class="author-item">
+            <span class="author-label">Código</span>
+            <span class="author-value mono">202624816</span>
+          </div>
+          <div class="author-item">
+            <span class="author-label">Entorno</span>
+            <span class="author-value">MongoDB Atlas · Python · GitHub Pages</span>
+          </div>
+        </div>
+      </div>
     </header>
+
+    <div class="section-header">
+      <h2 class="section-title">Entregables de la Fase 1</h2>
+      <span class="section-subtitle">Selecciona cualquier actividad para abrir su informe o código fuente</span>
+    </div>
+
     <main class="grid">
-      <article class="card">
+      <!-- Taller 1 -->
+      <article class="card card--t1">
         <div>
-          <span class="tag">Taller 1 • MongoDB</span>
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+              </svg>
+            </div>
+            <span class="tag">Taller 1 • MongoDB</span>
+          </div>
           <h2>Consultas NoSQL</h2>
-          <p>40 consultas progresivas (niveles bajo, medio, alto y muy alto) sobre clientes, órdenes y productos.</p>
+          <p>40 consultas progresivas (niveles bajo, medio, alto y muy alto) sobre las colecciones clientes, órdenes y productos.</p>
+          <span class="file-chip">taller_consultas.mongodb.js</span>
         </div>
-        <a class="btn" href="https://github.com/julianajuya1/taller-nosql-ecommerce/blob/main/taller_consultas.mongodb.js" target="_blank" rel="noopener">Ver script en GitHub</a>
+        <a class="btn" href="https://github.com/julianajuya1/taller-nosql-ecommerce/blob/main/taller_consultas.mongodb.js" target="_blank" rel="noopener">
+          Ver script en GitHub
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
       </article>
-      <article class="card">
+
+      <!-- Taller 2 -->
+      <article class="card card--t2">
         <div>
-          <span class="tag">Taller 2 • Supervisado</span>
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+            </div>
+            <span class="tag">Taller 2 • Supervisado</span>
+          </div>
           <h2>Modelos Supervisados</h2>
-          <p>Extracción desde MongoDB con PyMongo y entrenamiento de modelos de clasificación para el estado de órdenes.</p>
+          <p>Extracción de datos desde MongoDB con PyMongo y entrenamiento de modelos de clasificación para predecir el estado de órdenes.</p>
+          <span class="file-chip">Taller_nosql.html</span>
         </div>
-        <a class="btn" href="./Taller_nosql.html">Abrir informe HTML</a>
+        <a class="btn" href="./Taller_nosql.html">
+          Abrir informe HTML
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
       </article>
-      <article class="card">
+
+      <!-- Taller 3 -->
+      <article class="card card--t3">
         <div>
-          <span class="tag">Taller 3 • No Supervisado</span>
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="7" r="3"></circle>
+                <circle cx="17" cy="8" r="3"></circle>
+                <circle cx="12" cy="17" r="3"></circle>
+                <path d="M9.5 8.5 14 7.5"></path>
+                <path d="M8.5 9.8 11 14.5"></path>
+                <path d="M15.5 10.6 13 14.5"></path>
+              </svg>
+            </div>
+            <span class="tag">Taller 3 • No Supervisado</span>
+          </div>
           <h2>Modelos No Supervisados</h2>
-          <p>Segmentación de clientes, clustering y reducción de dimensionalidad sobre los datos de ecommerce_taller.</p>
+          <p>Segmentación de clientes, análisis de clustering y reducción de dimensionalidad sobre los registros de comercio electrónico.</p>
+          <span class="file-chip">Taller_ML_no_supervisado.html</span>
         </div>
-        <a class="btn" href="./Taller_ML_no_supervisado.html">Abrir informe HTML</a>
+        <a class="btn" href="./Taller_ML_no_supervisado.html">
+          Abrir informe HTML
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
       </article>
     </main>
+
+    <footer>
+      <span>Elaborado por <strong>Juliana Juya</strong> • Código <code>202624816</code></span>
+      <span>Publicado en <a href="https://github.com/julianajuya1/taller-nosql-ecommerce" target="_blank" rel="noopener">GitHub Pages</a></span>
+    </footer>
   </div>
 </body>
 </html>
