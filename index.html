@@ -28,6 +28,8 @@
       --t2-soft: rgba(79, 70, 229, 0.11);
       --t3-color: #0284c7;
       --t3-soft: rgba(14, 165, 233, 0.12);
+      --t4-color: #7c3aed;
+      --t4-soft: rgba(124, 58, 237, 0.11);
 
       --radius-lg: 20px;
       --radius-md: 14px;
@@ -214,8 +216,14 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.4rem;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .card {
@@ -251,6 +259,7 @@
     .card--t1 { --accent: var(--t1-color); --accent-soft: var(--t1-soft); }
     .card--t2 { --accent: var(--t2-color); --accent-soft: var(--t2-soft); }
     .card--t3 { --accent: var(--t3-color); --accent-soft: var(--t3-soft); }
+    .card--t4 { --accent: var(--t4-color); --accent-soft: var(--t4-soft); }
 
     .card-head {
       display: flex;
@@ -401,15 +410,15 @@
           </div>
           <div class="author-item">
             <span class="author-label">Entorno</span>
-            <span class="author-value">MongoDB Atlas · Python · GitHub Pages</span>
+            <span class="author-value">MongoDB Atlas · Python · Streamlit · GitHub Pages</span>
           </div>
         </div>
       </div>
     </header>
 
     <div class="section-header">
-      <h2 class="section-title">Entregables de la Fase 1</h2>
-      <span class="section-subtitle">Selecciona cualquier actividad para abrir su informe o código fuente</span>
+      <h2 class="section-title">Entregables del Portafolio</h2>
+      <span class="section-subtitle">Selecciona cualquier actividad para abrir su informe, aplicación o código fuente</span>
     </div>
 
     <main class="grid">
@@ -484,6 +493,32 @@
         </div>
         <a class="btn" href="./Taller_ML_no_supervisado.html">
           Abrir informe HTML
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </article>
+
+      <!-- App Streamlit -->
+      <article class="card card--t4">
+        <div>
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M8 20h8"></path>
+                <path d="M12 16v4"></path>
+                <path d="m9 10 2 2 4-4"></path>
+              </svg>
+            </div>
+            <span class="tag">Taller 2 • App Web</span>
+          </div>
+          <h2>Predictor de Órdenes (Streamlit)</h2>
+          <p>Aplicación web interactiva desplegada en Streamlit Cloud para simular órdenes y predecir su estado final en tiempo real.</p>
+          <span class="file-chip">app.py</span>
+        </div>
+        <a class="btn" href="https://taller-nosql-ecommercegit-n8gu8nanownzqglzhfhxjt.streamlit.app/" target="_blank" rel="noopener">
+          Abrir aplicación en vivo
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
           </svg>
