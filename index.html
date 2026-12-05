@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talleres NoSQL y Machine Learning | Ecommerce</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-dark: #312e81;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.25);
+    }
+    header h1 { font-size: 1.75rem; margin-bottom: 0.4rem; }
+    header p { color: #e0e7ff; font-size: 0.98rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+    }
+    .btn:hover { background: var(--primary-dark); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛒 Talleres Prácticos: Bases de Datos NoSQL y Machine Learning</h1>
+      <p>Especialización en Ciencia de Datos • Base de datos <strong>ecommerce_taller</strong> (MongoDB Atlas)</p>
+    </header>
+    <main class="grid">
+      <article class="card">
+        <div>
+          <span class="tag">Taller 1 • MongoDB</span>
+          <h2>Consultas NoSQL</h2>
+          <p>40 consultas progresivas (niveles bajo, medio, alto y muy alto) sobre clientes, órdenes y productos.</p>
+        </div>
+        <a class="btn" href="https://github.com/julianajuya1/taller-nosql-ecommerce/blob/main/taller_consultas.mongodb.js" target="_blank" rel="noopener">Ver script en GitHub</a>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag">Taller 2 • Supervisado</span>
+          <h2>Modelos Supervisados</h2>
+          <p>Extracción desde MongoDB con PyMongo y entrenamiento de modelos de clasificación para el estado de órdenes.</p>
+        </div>
+        <a class="btn" href="./Taller_nosql.html">Abrir informe HTML</a>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag">Taller 3 • No Supervisado</span>
+          <h2>Modelos No Supervisados</h2>
+          <p>Segmentación de clientes, clustering y reducción de dimensionalidad sobre los datos de ecommerce_taller.</p>
+        </div>
+        <a class="btn" href="./Taller_ML_no_supervisado.html">Abrir informe HTML</a>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

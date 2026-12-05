@@ -8,9 +8,10 @@ Este repositorio contiene el material completo para desarrollar la ruta de traba
 ## 🔗 Enlaces de Entregables (Despliegue Web)
 
 ### 👤 Fase 1: Talleres Individuales
-* **Taller 1 (Consultas NoSQL)**
-* **Taller 2 (Modelos Supervisados - HTML)**
-* **Taller 3 (Modelos No Supervisados - HTML)**
+* **[Taller 1 (Consultas NoSQL)](https://github.com/julianajuya1/taller-nosql-ecommerce/blob/main/taller_consultas.mongodb.js)**
+* **[Taller 2 (Modelos Supervisados - HTML)](https://julianajuya1.github.io/taller-nosql-ecommerce/Taller_nosql.html)**
+* **[Taller 3 (Modelos No Supervisados - HTML)](https://julianajuya1.github.io/taller-nosql-ecommerce/Taller_ML_no_supervisado.html)**
+* **[Portada GitHub Pages (index.html)](https://julianajuya1.github.io/taller-nosql-ecommerce/)**
 
 ### 👥 Fase 2: Proyecto Grupal (Actividad 4)
 * **📓 Notebook Grupal en formato HTML (GitHub Pages)**
