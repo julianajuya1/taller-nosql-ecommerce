@@ -143,12 +143,9 @@ CHANNEL_OPTIONS = {
 }
 
 PAYMENT_OPTIONS = {
-    'Tarjeta (Estándar)': 'metodo_pago_Tarjeta',
-    'Tarjeta de Crédito (TC)': 'metodo_pago_TC',
-    'Tarjeta de Crédito (Registro web)': 'metodo_pago_tarjeta_credito',
-    'PSE (Estándar)': 'metodo_pago_PSE',
-    'PSE (Registro alternativo)': 'metodo_pago_pse',
-    'Otro método (Efectivo / Base)': None,
+    'Tarjeta': 'metodo_pago_Tarjeta',
+    'PSE': 'metodo_pago_PSE',
+    'Otro': None,
 }
 
 STATUS_THEME = {
@@ -180,7 +177,7 @@ PRESETS = {
         'cantidad_items': 2,
         'tiene_resena': True,
         'canal': 'Tienda en línea (Web)',
-        'pago': 'Tarjeta (Estándar)',
+        'pago': 'Tarjeta',
     },
     'Demora alta sin reseña': {
         'tiempo_entrega_dias': 18,
@@ -189,7 +186,7 @@ PRESETS = {
         'cantidad_items': 6,
         'tiene_resena': False,
         'canal': 'Tienda en línea (Web)',
-        'pago': 'PSE (Estándar)',
+        'pago': 'PSE',
     },
     'Compra en tienda física': {
         'tiempo_entrega_dias': 1,
@@ -198,7 +195,7 @@ PRESETS = {
         'cantidad_items': 3,
         'tiene_resena': True,
         'canal': 'Tienda física (Sucursal)',
-        'pago': 'Tarjeta de Crédito (TC)',
+        'pago': 'Tarjeta',
     },
 }
 
